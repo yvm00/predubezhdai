@@ -1,18 +1,16 @@
 import { create } from 'zustand';
 import { SectionId } from '../types/sections';
 
-
-interface UIState {
+interface SectionState {
   activeSection: SectionId;
   isTransitioning: boolean;
   cursorSection: string;
-
   setActiveSection: (section: SectionId) => void;
   setIsTransitioning: (value: boolean) => void;
   setCursorSection: (section: SectionId) => void;
 }
 
-export const useUIStore = create<UIState>((set) => ({
+export const useSectionStore = create<SectionState>((set) => ({
   activeSection: 'hero',
   cursorSection: 'hero',
   isTransitioning: false,

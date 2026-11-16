@@ -2,20 +2,20 @@
 
 import Link from 'next/link';
 import { useState } from 'react';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { gsap } from 'gsap';
-import { useUIStore } from '@/src/store/useUIStore';
 import { homeSections, SectionId, sectionLabels } from '../types/sections';
-
+import { useSectionStore } from '../store/useSectionStore';
 gsap.registerPlugin(ScrollTrigger);
 
 export default function Header() {
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
 
-  const activeSection = useUIStore((state) => state.activeSection);
+  const activeSection = useSectionStore((state) => state.activeSection);
+  const router = useRouter();
 
   const isHome = pathname === '/';
 
@@ -23,7 +23,7 @@ export default function Header() {
     setIsOpen(false);
 
     if (!isHome) {
-      window.location.href = `/?section=${section}`;
+      router.push(`/?section=${section}`);
       return;
     }
 

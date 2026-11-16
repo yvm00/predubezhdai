@@ -47,13 +47,14 @@ export default function useTextReveal(
         textSplit = SplitText.create(texts, {
           type: 'lines',
           mask: 'lines',
+          autoSplit: true,
         });
       }
 
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: trigger ? container.querySelector(trigger) : container,
-          start,          
+          start,
         },
       });
 

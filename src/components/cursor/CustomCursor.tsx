@@ -1,19 +1,19 @@
 'use client';
 
 import { useEffect } from 'react';
-import { useUIStore } from '@/src/store/useUIStore';
 import { useCursorStore } from '@/src/store/useCursorStore';
-import AsciiTrail from './AsciiTrail';
-import CircleCursor from './CircleCursor';
+import RingCursor from './RingCursor';
+import InvertCursor from './InvertCursor.tsx';
+import { useSectionStore } from '@/src/store/useSectionStore';
 
 export default function CustomCursor() {
-  const cursorSection = useUIStore((state) => state.cursorSection);
+  const cursorSection = useSectionStore((state) => state.cursorSection);
   const mode = useCursorStore((state) => state.mode);
   const setMode = useCursorStore((state) => state.setMode);
 
   useEffect(() => {
-    setMode(cursorSection === 'hero' ? 'ascii' : 'lens');
+    setMode(cursorSection === 'hero' ? 'ring' : 'invert');
   }, [cursorSection, setMode]);
 
-  return mode === 'ascii' ? <AsciiTrail /> : <CircleCursor />;
+  return mode === 'ring' ? <RingCursor /> : <InvertCursor />;
 }

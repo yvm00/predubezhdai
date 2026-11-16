@@ -5,13 +5,14 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { gsap } from 'gsap';
 import { useLayoutEffect, useRef } from 'react';
 import useTextReveal from '@/src/hooks/useTextReveal';
-import { useUIStore } from '@/src/store/useUIStore';
+import { useSectionStore } from '@/src/store/useSectionStore';
+import ImageReveal from '@/src/components/ImageReveal';
 
 gsap.registerPlugin(ScrollTrigger);
 
 export default function ContextSection() {
   const contextRef = useRef<HTMLDivElement>(null);
-  const setActiveSection = useUIStore((state) => state.setActiveSection);
+  const setActiveSection = useSectionStore((state) => state.setActiveSection);
 
   useTextReveal(contextRef, {
     start: 'top 75%',
@@ -88,7 +89,10 @@ export default function ContextSection() {
 
         <div className='mt-9 grid grid-cols-1 md:grid-cols-12 gap-[15px]'>
           <div className='col-span-12 md:col-span-4'>
-            <div className='relative aspect-[457/441] w-full'>
+            <ImageReveal
+              direction='bottom'
+              className='relative aspect-[457/441] w-full'
+            >
               <Image
                 src='/context/context_1.png'
                 alt='context_1'
@@ -96,11 +100,14 @@ export default function ContextSection() {
                 sizes='(max-width: 768px) 100vw, 33vw'
                 className='h-auto w-full object-cover'
               />
-            </div>
+            </ImageReveal>
           </div>
 
           <div className='hidden md:col-span-8 md:block'>
-            <div className='relative aspect-[928/592] w-full'>
+            <ImageReveal
+              direction='bottom'
+              className='relative aspect-[928/592] w-full'
+            >
               <Image
                 src='/context/context_2.png'
                 alt='context_2'
@@ -108,7 +115,7 @@ export default function ContextSection() {
                 sizes='(max-width: 768px) 100vw, 66vw'
                 className='h-auto w-full object-cover'
               />
-            </div>
+            </ImageReveal>
           </div>
         </div>
       </div>

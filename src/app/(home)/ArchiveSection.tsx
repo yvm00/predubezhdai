@@ -4,9 +4,9 @@ import { useRef } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 
-import { useUIStore } from '@/src/store/useUIStore';
+import { useSectionStore } from '@/src/store/useSectionStore';
 import { Product } from '@/src/types/product';
-import useBreakpoint from '@/src/hooks/useIsDesktop';
+import useBreakpoint from '@/src/hooks/useBreakpoint';
 import { useArchiveDesktop } from '@/src/hooks/useArchiveDesktop';
 import { useArchiveMobile } from '@/src/hooks/useArchiveMobile';
 
@@ -32,7 +32,7 @@ const imageClass = `
 
 export default function ArchiveSection({ products }: { products: Product[] }) {
   const breakpoint = useBreakpoint();
-  const activeSection = useUIStore((state) => state.activeSection);
+  const activeSection = useSectionStore((state) => state.activeSection);
 
   const sectionRef = useRef<HTMLElement>(null);
   const viewportRef = useRef<HTMLDivElement>(null);

@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 
-export type CursorMode = 'ascii' | 'lens';
+export type CursorMode = 'ring' | 'invert';
 
 interface CursorState {
   mode: CursorMode;
@@ -8,6 +8,6 @@ interface CursorState {
 }
 
 export const useCursorStore = create<CursorState>((set) => ({
-  mode: 'ascii', 
+  mode: 'ring', 
   setMode: (mode) => set({ mode }),
 }));

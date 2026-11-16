@@ -3,7 +3,7 @@
 import { useLayoutEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { useUIStore } from '@/src/store/useUIStore';
+import { useSectionStore } from '@/src/store/useSectionStore';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -14,8 +14,8 @@ interface Props {
 export default function Transition({ children }: Props) {
   const wrapperRef = useRef<HTMLDivElement>(null);
 
-  const setActiveSection = useUIStore((state) => state.setActiveSection);
-  const setIsTransitioning = useUIStore((state) => state.setIsTransitioning);
+  const setActiveSection = useSectionStore((state) => state.setActiveSection);
+  const setIsTransitioning = useSectionStore((state) => state.setIsTransitioning);
 
   useLayoutEffect(() => {
     const wrapper = wrapperRef.current;

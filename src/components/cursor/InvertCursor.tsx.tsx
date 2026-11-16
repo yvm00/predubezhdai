@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from 'react';
 
-export default function OpticalCursor() {
+export default function InvertCursor() {
   const cursorRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {

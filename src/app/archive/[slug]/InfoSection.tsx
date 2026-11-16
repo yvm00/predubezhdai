@@ -6,6 +6,7 @@ import { Product } from '@/src/types/product';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import useTextReveal from '@/src/hooks/useTextReveal';
+import ImageReveal from '@/src/components/ImageReveal';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -32,7 +33,11 @@ export default function InfoSection({ product }: { product: Product }) {
     >
       <div className='mx-auto grid w-full max-w-[1440px] grid-cols-[2fr_1fr] lg:grid-cols-2 lg:grid-rows-2 lg:h-full lg:max-h-[85vh] items-center gap-y-[50px] lg:gap-x-[15px] lg:gap-y-[50px]'>
         <div className='col-span-1 flex items-center justify-center lg:row-span-2 lg:col-span-1'>
-          <div className='relative w-full h-full max-h-[55vh] aspect-[3/4] lg:max-h-[85vh]'>
+          <ImageReveal
+            direction='bottom'
+            delay={0.2}
+            className='relative w-full h-full max-h-[55vh] aspect-[3/4] lg:max-h-[85vh]'
+          >
             <Image
               src={product.images.productMainImage}
               alt={product.title}
@@ -41,13 +46,14 @@ export default function InfoSection({ product }: { product: Product }) {
               sizes='(max-width: 1023px) 100vw, 50vw'
               className='object-contain'
             />
-          </div>
+          </ImageReveal>
         </div>
 
         <div className='col-span-1 grid grid-cols-1 lg:flex lg:justify-end gap-[10px] w-full lg:row-start-1 lg:col-start-2 lg:items-center'>
           {macroImages.map((imgSrc, index) => (
-            <div
+            <ImageReveal
               key={index}
+              direction='bottom'
               className='relative aspect-square overflow-hidden max-w-[100px] lg:max-w-[200px] lg:w-full'
             >
               <Image
@@ -58,7 +64,7 @@ export default function InfoSection({ product }: { product: Product }) {
                 sizes='(max-width: 1023px) 100vw, 50vw'
                 className='object-contain'
               />
-            </div>
+            </ImageReveal>
           ))}
         </div>
 
