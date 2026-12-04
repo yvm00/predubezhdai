@@ -94,7 +94,7 @@ export default function ContextSection() {
               className='relative aspect-[457/441] w-full'
             >
               <Image
-                src='/context/context_1.png'
+                src='/context/context_1.webp'
                 alt='context_1'
                 fill
                 sizes='(max-width: 768px) 100vw, 33vw'
@@ -109,7 +109,7 @@ export default function ContextSection() {
               className='relative aspect-[928/592] w-full'
             >
               <Image
-                src='/context/context_2.png'
+                src='/context/context_2.webp'
                 alt='context_2'
                 fill
                 sizes='(max-width: 768px) 100vw, 66vw'
