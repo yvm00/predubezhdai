@@ -13,7 +13,7 @@ const syne = Syne({
 
 const inter = Inter({
   variable: '--font-inter',
-  weight: ['100', '200', '300', '400', '500'],
+  weight: ['300', '400', '600'],
   subsets: ['latin'],
 });
 
