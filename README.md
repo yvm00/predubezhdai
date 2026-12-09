@@ -4,7 +4,7 @@
 
 An independent concept project for **Predubezhdai**, an existing fragrance brand based in Saint Petersburg, Russia.
 
-[Live Demo](https://predubezhdai.vercel.app/)
+[Live Demo ↗](https://predubezhdai.vercel.app/)  ·  [Design System & UI Kit ↗](https://www.figma.com/design/Vib9KhwUoGg4TkfUdrTzkH/Predubezhdai?node-id=312-107&t=za6unYZhkRQW9Ely-1)
 
 ## ✦ About
 
