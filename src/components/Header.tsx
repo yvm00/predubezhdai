@@ -15,6 +15,9 @@ export default function Header() {
   const [isOpen, setIsOpen] = useState(false);
 
   const activeSection = useSectionStore((state) => state.activeSection);
+
+  const setCursorSection = useSectionStore((state) => state.setCursorSection);
+
   const router = useRouter();
 
   const isHome = pathname === '/';

@@ -21,6 +21,9 @@ export default function HeroSection() {
   const breakpoint = useBreakpoint();
 
   useLayoutEffect(() => {
+    setActiveSection('hero');
+    setCursorSection('hero');
+
     const headerTrigger = ScrollTrigger.create({
       trigger: heroRef.current,
       start: 'top center',
@@ -32,7 +35,11 @@ export default function HeroSection() {
       trigger: heroRef.current,
       start: 'top top',
       end: '+=35%',
-      onEnter: () => setCursorSection('hero'),
+      onToggle: (self) => {
+        if (self.isActive) {
+          setCursorSection('hero');
+        }
+      },
       onLeave: () => setCursorSection('context'),
       onEnterBack: () => {
         setCursorSection('hero');
